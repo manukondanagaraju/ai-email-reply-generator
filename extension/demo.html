@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Reply Generator — Demo Inbox</title>
+    <style>
+      body {
+        font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 16px;
+        color: #1f2328;
+      }
+      .card {
+        border: 1px solid #d0d7de;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 16px 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      .meta {
+        color: #57606a;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      /* content.js reads "div.a3s" as the latest message body (Gmail selector). */
+      .a3s {
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        margin-top: 24px;
+        padding: 8px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        font: inherit;
+      }
+      .hint {
+        background: #fff8c5;
+        border: 1px solid #eac54f;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Demo Inbox</h1>
+    <p class="hint">
+      This page mimics an email so you can test the extension without Gmail.
+      Open the extension popup and click <b>Read open Gmail thread</b> — the
+      content script reads the <code>div.a3s</code> block below (the same class
+      Gmail uses). The reply gets inserted into the textarea at the bottom.
+    </p>
+
+    <div class="card">
+      <div class="meta">
+        From: Priya Sharma &lt;priya.sharma@acme.example&gt;<br />
+        Subject: Rescheduling our Thursday design review
+      </div>
+      <div class="a3s">Hi,
+
+I hope you're doing well. Unfortunately a conflict has come up and I won't be able to make our design review this Thursday at 2pm. Could we move it to Friday afternoon instead, ideally around 3pm? I'd also like to make sure Daniel from the QA team can join since we'll be discussing the release checklist.
+
+Let me know what works.
+
+Best,
+Priya</div>
+    </div>
+
+    <label for="reply"><b>Compose box (reply gets inserted here):</b></label>
+    <textarea id="reply" placeholder="Generated reply will be inserted here..."></textarea>
+  </body>
+</html>

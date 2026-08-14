@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>AI Email Reply Generator</title>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>AI Email Reply</h1>
+        <button id="settingsToggle" class="link-btn" title="Settings">&#9881;</button>
+      </header>
+
+      <section id="settings" class="settings hidden">
+        <label for="backendUrl">Backend URL</label>
+        <input id="backendUrl" type="text" placeholder="http://localhost:8000" />
+        <div class="row">
+          <div class="col">
+            <label for="senderName">Sender name (optional)</label>
+            <input id="senderName" type="text" placeholder="e.g. Alex" />
+          </div>
+          <div class="col">
+            <label for="myName">Your name (optional)</label>
+            <input id="myName" type="text" placeholder="e.g. Sam" />
+          </div>
+        </div>
+        <button id="saveSettings" class="secondary">Save settings</button>
+      </section>
+
+      <label for="emailText">Email to reply to</label>
+      <textarea id="emailText" rows="6" placeholder="Click 'Read Gmail' or paste the email here..."></textarea>
+      <button id="readGmail" class="secondary small">Read open Gmail thread</button>
+
+      <div class="row">
+        <div class="col">
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option value="professional">Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="formal">Formal</option>
+            <option value="concise">Concise</option>
+            <option value="apologetic">Apologetic</option>
+            <option value="enthusiastic">Enthusiastic</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="openai/gpt-oss-120b">gpt-oss-120b (large)</option>
+            <option value="openai/gpt-oss-20b">gpt-oss-20b (small)</option>
+            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generate" class="primary">Generate reply</button>
+
+      <div id="status" class="status"></div>
+
+      <label for="reply">Generated reply (editable)</label>
+      <textarea id="reply" rows="8" placeholder="The generated reply will appear here..."></textarea>
+
+      <div class="row">
+        <button id="insert" class="primary">Insert into compose</button>
+        <button id="copy" class="secondary">Copy</button>
+      </div>
+
+      <section id="feedback" class="feedback hidden">
+        <div class="feedback-row">
+          <span>Was this useful?</span>
+          <button id="thumbUp" class="thumb" title="Thumbs up">&#128077;</button>
+          <button id="thumbDown" class="thumb" title="Thumbs down">&#128078;</button>
+        </div>
+        <div class="feedback-row">
+          <span>Rate:</span>
+          <span id="stars" class="stars">
+            <span class="star" data-v="1">&#9733;</span>
+            <span class="star" data-v="2">&#9733;</span>
+            <span class="star" data-v="3">&#9733;</span>
+            <span class="star" data-v="4">&#9733;</span>
+            <span class="star" data-v="5">&#9733;</span>
+          </span>
+        </div>
+        <div id="feedbackStatus" class="status small"></div>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+EXPLORATORY DATA ANALYSIS — EMAIL TEST CORPUS
+====================================================
+Source          : AESLC / Enron (real emails)
+Corpus file     : dataset_enron.jsonl
+Total emails    : 75
+Categories      : complaint, info_request, scheduling
+
+Category balance:
+  complaint       25  ##########
+  info_request    25  ##########
+  scheduling      25  ##########
+
+Message length (words in body):
+  mean 89.3, median 90, range 25-154
+  mean subject length : 5.3 words
+  mean sentences/body : 6.6
+  mean key facts/email: 5.6
+  mean questions/email: 0.2
+
+Per-category body length (mean words):
+  complaint       100.8
+  info_request     88.4
+  scheduling       78.8

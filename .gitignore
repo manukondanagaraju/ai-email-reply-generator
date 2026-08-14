@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+
+# Databases
+*.db
+backend/data/*.db
+
+# Eval artefacts (optional — comment out to commit results)
+eval/results/*.csv
+eval/results/*.png
+
+# Downloaded raw email cache (rebuild with eval/build_dataset.py)
+eval/.aeslc_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Coursework report deliverables (kept out of the public repo)
+build_report.py
+*.docx
+Project Explainer*.pdf
+Project Report*.pdf
+Email Generator*.pdf
